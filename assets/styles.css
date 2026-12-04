@@ -690,10 +690,11 @@ button {
 .store-dot--ml { background: #ffe600; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.18); }
 .store-dot--ali { background: #e62e04; }
 .store-dot--amazon { background: #ff9900; }
+.store-dot--marcas { background: #16368a; }
 
 /* ---------- Section Shared Layout ---------- */
 .section {
-  padding: 58px 0;
+  padding: 42px 0;
 }
 
 .section--white {
@@ -1465,7 +1466,7 @@ button {
     justify-content: flex-start;
   }
   .benefits-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
   .deals-grid {
     grid-template-columns: repeat(3, 1fr);

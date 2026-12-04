@@ -126,33 +126,15 @@
   }
 
   // -------------------------------------------------------------------------
-  // 4. Status Ao Vivo no Horário de Brasília (08h-23h Zap / 24h Telegram)
+  // 4. Status Ao Vivo
   // -------------------------------------------------------------------------
   function atualizarStatusAoVivo() {
     const dot = document.getElementById("liveStatusDot");
     const txt = document.getElementById("liveStatusText");
     if (!dot || !txt) return;
 
-    let horaBr = new Date().getHours();
-    try {
-      const fmt = new Intl.DateTimeFormat("pt-BR", {
-        timeZone: "America/Sao_Paulo",
-        hour: "2-digit",
-        hour12: false
-      });
-      horaBr = parseInt(fmt.format(new Date()), 10);
-    } catch (_) {
-      // fallback para horário local
-    }
-
-    const pausaNoturna = horaBr >= 23 || horaBr < 8;
-    if (pausaNoturna) {
-      dot.classList.add("pulse-dot--night");
-      txt.textContent = "WhatsApp em modo silencioso (retoma às 08h) • Canal Telegram enviando ofertas 24h!";
-    } else {
-      dot.classList.remove("pulse-dot--night");
-      txt.textContent = "Grupo ativo agora! Ofertas e cupons saindo hoje no WhatsApp e Telegram.";
-    }
+    dot.classList.remove("pulse-dot--night");
+    txt.textContent = "Grupo ativo agora! Ofertas e cupons saindo hoje no WhatsApp e Telegram.";
   }
 
   // -------------------------------------------------------------------------
@@ -162,7 +144,7 @@
     whatsapp: {
       name: "Economizaê | Ofertas VIP",
       sub: "Grupo fechado • Só ofertas reais",
-      tag: "08h–23h",
+      tag: "AO VIVO",
       footer: "🔒 Somente administradores enviam mensagens — zero spam!",
       msgs: [
         {
@@ -172,13 +154,13 @@
           oldPrice: "R$ 179,00",
           newPrice: "R$ 74,90",
           coupon: "🎟️ Envio Full • Entrega Rápida",
-          link: "mercadolivre.com.br/oferta-verificada",
+          link: "meli.la/achadinho-verificado",
           time: "14:22"
         },
         {
           badge: "-46% OFF",
           store: "Shopee Oficial",
-          product: "🍳 Air Fryer 4L Antiaderente com Timer 1500W",
+          product: "🍳 Air Fryer Mondial 4L Antiaderente com Timer",
           oldPrice: "R$ 349,90",
           newPrice: "R$ 189,90",
           coupon: "🎟️ Cupom + Frete Grátis no App",
